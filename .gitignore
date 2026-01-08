@@ -1,3 +1,5 @@
 .env
 uv.lock
 *.toml
+__pycache__/
+*.pyc
