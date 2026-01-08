@@ -1,9 +1,27 @@
 # get_file_content.py
 #
 
+from google import genai
+from google.genai import types
+
 import os
 
 MAX_CHARS = 10000
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Provides a file's content",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path to exctract contents from. Required.",
+            ),
+        },
+    ),
+)
 
 def get_file_content(working_directory, file_path): 
     try:
